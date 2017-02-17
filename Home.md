@@ -4,6 +4,10 @@ EncryptedSession is a drop-in replacement for the default Flask session cookie i
 
 EncryptedSession provides a simple drop-in replacement for the default Flask session cookie mechanism, and encrypts the session information using AES-256. Encryption is done by the excellent PyCryptodome package, which is a fork and continuation of the original PyCrypto package.
 
+# Limitations
+
+* Currently EncryptedSession only handles simple session variable types which are serializable using Python's JSON encoder. If you need to store binary data in your session then you will have to encode and decode the data in your application when reading or writing the session object.
+
 # Why use EncryptedSession rather than server-side session storage ?
 
 The general rule is that to make your session data secure you should not pass it around in a cookie, since a cookie is by definition passed between the server and client, so can be captured along the way. The usual approach to session storage is to use a unique session ID cookie as a server-side key. The server can then use this key for lookup in a database, a key:value store such as Redis, or any other suitable mechanism. In this model the session data itself is kept on the server and never passed onto the client.
